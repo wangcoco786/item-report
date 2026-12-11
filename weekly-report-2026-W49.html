@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Weekly Report 周报 — IDC & Linker · W49</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: #f8f9fa; color: #1f2430; line-height: 1.7;
+    padding: 32px 16px;
+  }
+  .page {
+    max-width: 980px; margin: 0 auto; background: #fff;
+    box-shadow: 0 4px 24px rgba(0,0,0,.08); border-radius: 16px;
+    padding: 48px 56px 40px;
+  }
+  .header {
+    text-align: center; padding-bottom: 24px; margin-bottom: 28px;
+    border-bottom: 3px solid #c0392b;
+  }
+  .header h1 { font-size: 28px; font-weight: 800; color: #1a1a2e; letter-spacing: 1px; }
+  .header .meta { margin-top: 10px; font-size: 14px; color: #6b7280; }
+
+  .section-title {
+    font-size: 20px; font-weight: 800; color: #fff;
+    padding: 10px 20px; border-radius: 8px; margin: 32px 0 18px;
+  }
+  .section-title.idc    { background: linear-gradient(135deg, #c0392b, #e74c3c); }
+  .section-title.linker { background: linear-gradient(135deg, #2980b9, #3498db); }
+
+  .module { margin-bottom: 28px; padding-left: 4px; }
+  .module h3 {
+    font-size: 16px; font-weight: 700; color: #2c3e50;
+    padding: 8px 0 8px 14px; border-left: 4px solid #c0392b; margin-bottom: 12px;
+  }
+  .section-title.linker ~ .module h3 { border-left-color: #2980b9; }
+
+  .tag {
+    display: inline-block; font-size: 12px; font-weight: 700;
+    padding: 4px 12px; border-radius: 4px; margin: 14px 0 8px; color: #fff;
+  }
+  .tag.released { background: #27ae60; }
+  .tag.testing  { background: #2980b9; }
+  .tag.dev      { background: #e67e22; }
+  .tag.done     { background: #27ae60; }
+  .tag.other    { background: #7f8c8d; }
+  .tag.plan     { background: #8e44ad; }
+  .tag.risk     { background: #c0392b; }
+
+  ul { margin: 6px 0 6px 24px; }
+  li { font-size: 14px; margin: 8px 0; }
+  li .code { color: #c0392b; font-weight: 700; font-size: 13px; }
+  .section-title.linker ~ .module li .code { color: #2980b9; }
+  li .en { display: block; color: #7f8c8d; font-size: 12.5px; margin-top: 2px; font-style: italic; }
+  li ul { margin: 4px 0 4px 20px; }
+  li ul li { font-size: 13px; color: #555; list-style: circle; margin: 4px 0; }
+
+  .milestone {
+    background: #fff3cd; color: #856404; font-size: 11px; font-weight: 700;
+    padding: 2px 8px; border-radius: 4px; margin-left: 6px;
+  }
+  .count {
+    background: #e8f4fd; color: #2980b9; font-size: 12px; font-weight: 600;
+    padding: 2px 8px; border-radius: 4px; margin-left: 4px;
+  }
+  .count.green { background: #eafaf1; color: #27ae60; }
+
+  .footer {
+    margin-top: 32px; padding-top: 16px; border-top: 1px solid #e5e7eb;
+    font-size: 12px; color: #9ca3af; text-align: center;
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .page { box-shadow: none; border-radius: 0; max-width: 100%; padding: 20px 28px; }
+    .section-title, .tag, .milestone, .count { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: A4; margin: 12mm; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <h1>Weekly Report 周报 — IDC &amp; Linker · W49</h1>
+    <div class="meta">Nov 30 – Dec 04, 2026 （2026年11月30日 – 12月04日）</div>
+    <div class="meta">Reporter 汇报人：Coco Wang · PM Team</div>
+  </div>
+
+  <!-- ===================== IDC ===================== -->
+  <h2 class="section-title idc">IDC</h2>
+
+  <!-- APS -->
+  <div class="module">
+    <h3>APS — Labor Planning &amp; Scheduling 人员调度系统</h3>
+
+    <div class="tag dev">开发中 In Development</div>
+    <ul>
+      <li>无
+        <span class="en">None</span></li>
+    </ul>
+
+    <div class="tag testing">已提测 / 测试中 In Testing</div>
+    <ul>
+      <li><span class="code">APS-1670</span> Task Assignment
+        <span class="en">Task Assignment</span></li>
+    </ul>
+
+    <div class="tag done">测试完成 Test Passed</div>
+    <ul>
+      <li><span class="code">APS-1667</span> Labor Share Tracking
+        <span class="en">Labor Share Tracking</span></li>
+      <li><span class="code">APS-1664</span> Staff Transfer — Share Flow（人员借出流程）
+        <span class="en">Staff Transfer — Share Flow</span></li>
+      <li><span class="code">APS-1657</span> Message Center — Overage Request 审批功能
+        <span class="en">Message Center — Overage Request approval feature</span></li>
+    </ul>
+
+    <div class="tag other">其他 Others</div>
+    <ul>
+      <li>与 LMS 沟通 Employee 技能标签对接方案
+        <span class="en">Synced with LMS team on Employee skill tag integration plan</span></li>
+      <li>设计 APS 订单任务 Team 分配的优化方案
+        <span class="en">Designed optimization scheme for APS order task Team assignment</span></li>
+      <li>基于已测试完成的内容更新 APS 知识库
+        <span class="en">Updated APS knowledge base based on completed test coverage</span></li>
+      <li>持续跟进 Kafka 内存突增原因与代码层内存泄漏排查
+        <span class="en">Ongoing investigation of Kafka memory spike root cause and code-level memory leak</span></li>
+    </ul>
+
+    <div class="tag plan">下周计划 Next Week</div>
+    <ul>
+      <li>超员申请自动化测试覆盖
+        <span class="en">Overage request automation test coverage</span></li>
+      <li>人员流转自动化测试覆盖
+        <span class="en">Staff transfer automation test coverage</span></li>
+      <li><span class="code">APS-1671</span> Dock 数据改接 YMS Location
+        <span class="en">APS-1671 Dock data source switched to YMS Location</span></li>
+      <li>继续设计完善 APS 订单任务 Team 分配优化方案
+        <span class="en">Continue refining APS order task Team assignment optimization design</span></li>
+    </ul>
+
+    <div class="tag risk">⚠ 当前卡点 / 风险点 Risks &amp; Blockers</div>
+    <ul>
+      <li>Kafka 消费进程出现间歇性内存尖峰（Max 1.91GiB，接近 Limit 的 2GiB），触发规律和根因未定位，存在 OOM 触发 Pod 重启的风险
+        <span class="en">Kafka consumer process intermittent memory spike (max 1.91GiB, near 2GiB limit); root cause not yet identified, risk of OOM-triggered Pod restart</span></li>
+    </ul>
+  </div>
+
+  <!-- YMS -->
+  <div class="module">
+    <h3>YMS — Yard Management System 院场管理系统</h3>
+
+    <div class="tag released">已上线 Released<span class="count green">4 项</span></div>
+    <ul>
+      <li><span class="code">TRF-6712</span> 支持 Twilio 短信失败回调并通过企业微信群机器人告警
+        <span class="en">Twilio SMS failure callback with WeCom bot alert — deployed</span></li>
+      <li><span class="code">TRF-6728</span> Equipment SLA Report 查询执行超时优化，接口响应速度提升 50%
+        <span class="en">Equipment SLA Report query timeout optimization; API response improved by 50%</span></li>
+      <li><span class="code">TRF-6739</span> YMS System Error Log 查询页面超时优化，指定初始化日志搜索范围
+        <span class="en">YMS System Error Log query timeout optimization with initialized search range</span></li>
+      <li><span class="code">TRF-6735</span> 修复 WMS 中嵌入的 YMS Appointment 页面，查询未根据 WMS 全局指定仓库切换
+        <span class="en">Fixed YMS Appointment embedded in WMS not switching query by globally selected warehouse</span></li>
+      <li>DIEV 2.0 AI 工作台（askAI）部署上线 Staging 环境
+        <span class="en">DIEV 2.0 AI workbench (askAI) deployed to Staging</span></li>
+      <li>DIEV Prod 值班机器人上线
+        <span class="en">DIEV Prod on-call bot deployed</span></li>
+    </ul>
+
+    <div class="tag testing">已提测 / 测试中 In Testing</div>
+    <ul>
+      <li><span class="code">TRF-6590</span> 对于开通了 DIEV 的园区，司机扫描「Scan On Arrival」QR Code 时跳转优化 — 测试完毕
+        <span class="en">TRF-6590 Optimized redirect when driver scans Scan On Arrival QR in DIEV-enabled yards — test passed</span></li>
+      <li><span class="code">TRF-6716</span> 排查新增 RN 后设备搜不到、新 RN 不回显问题 — 测试完毕
+        <span class="en">TRF-6716 Device not found after new RN, new RN not displaying — test passed</span></li>
+      <li><span class="code">TRF-6686</span> iOS 扫 Prefill 码不回显预填 SEAL — 测试完成
+        <span class="en">TRF-6686 iOS Prefill QR not echoing pre-filled SEAL — test passed</span></li>
+      <li><span class="code">TRF-6650</span> Chefman 园区 Load 在 Gate Check Out 后再变为 Shipped — 测试完成
+        <span class="en">TRF-6650 Chefman Load changes to Shipped after Gate Check Out — test passed</span></li>
+      <li><span class="code">TRF-6247</span> Check-Out Auto Barrier 选项恢复 + Equipment 强校验开关 + Task 完成校验对齐 — 测试中，进度 80%
+        <span class="en">TRF-6247 Check-Out Auto Barrier restore + Equipment strict validation + Task completion alignment — in testing, 80%</span></li>
+      <li><span class="code">TRF-6266</span> 独立 YMS 网页端修改设备编号，同步关联单据，历史单据保留原号 — 待测试
+        <span class="en">TRF-6266 Standalone YMS web equipment number update, sync related docs, preserve historical number — pending test</span></li>
+      <li><span class="code">TRF-6275</span> App 巡检和挂靠时就地改号，经二次确认后同步当前任务 — 待测试；App 端 Yard Check / Shuttle 支持修改 Equipment Number（独立 YMS 模式）— 开发完成，待测试
+        <span class="en">TRF-6275 App in-place equipment number change with confirmation sync; Yard Check / Shuttle Equipment Number edit in standalone mode — dev complete, pending test</span></li>
+      <li><span class="code">TRF-6442</span> 园区监控大屏：汇总地图和门岗视频，对比 IoT 与 YMS 数据并高亮库位异常 — 待测试
+        <span class="en">TRF-6442 Yard monitoring dashboard: map + gate video, IoT vs YMS data with anomaly highlight — pending test</span></li>
+      <li><span class="code">TRF-6646</span> IAM 权限接入，AI Chat 可按授权操作 YMS 业务数据 — 已全量测试 API 接口，无被误拦截接口
+        <span class="en">TRF-6646 IAM permission integration for AI Chat; full API test passed, no false intercepts</span></li>
+      <li><span class="code">TRF-6715</span> 中转场 ETA 预测方案 — 调研结论：先 HERE + Google Map 做兜底
+        <span class="en">TRF-6715 Transfer yard ETA prediction — research conclusion: HERE + Google Map as primary fallback</span></li>
+      <li><span class="code">TRF-6664</span> Kafka 推送月台变更至 APS，统一主数据减少重复维护 — 已联调完毕，待测试
+        <span class="en">TRF-6664 Kafka pushes dock changes to APS; unified master data — integration done, pending test</span></li>
+      <li><span class="code">TRF-6630</span> 关闭 Shuttle Reason 必填时 App/Web 红点不显示 — 已完成，待测试
+        <span class="en">TRF-6630 Red dot hidden when Shuttle Reason required is off — dev complete, pending test</span></li>
+      <li><span class="code">TRF-6705</span> DIEV Review Console：OCR mismatch 旁显示「Driver Confirmed」标记，区分司机主动忽略与系统误识别 — 开发完成，待测试
+        <span class="en">TRF-6705 DIEV Review Console: show "Driver Confirmed" badge next to OCR mismatch to distinguish driver ignore vs system misread — dev complete, pending test</span></li>
+      <li><span class="code">TRF-6740</span> YMS-Box 升级豆包文字转语音为 V2 版本 — 开发完成，待测试
+        <span class="en">TRF-6740 YMS-Box upgraded Doubao TTS to V2 — dev complete, pending test</span></li>
+      <li><span class="code">TRF-6750</span> YMS-BOX 在车道被删除时，YMS BOX Management 中对应做解绑操作 — 进度 50%
+        <span class="en">TRF-6750 YMS-BOX auto-unbind when lane is deleted in BOX Management — 50%</span></li>
+      <li><span class="code">TRF-6721</span> VerificationSession 接入公司通用 AI 网关并支持智能切换故障转移 — 已完成，待测试
+        <span class="en">TRF-6721 VerificationSession integrated with company AI gateway with intelligent failover — dev complete, pending test</span></li>
+      <li><span class="code">TRF-6698</span> Email Agent Load 导入：未识别列名拦截导入 + 双向失败邮件通知（客户 + 内部）— 已完成，待测试
+        <span class="en">TRF-6698 Email Agent Load import: unrecognized column interception + bidirectional failure email notification — dev complete, pending test</span></li>
+      <li><span class="code">TRF-6726</span> Carrier Portal：DIEV Dashboard 新增 Driver Engagement Report 下载功能 — 已完成，待测试
+        <span class="en">TRF-6726 Carrier Portal: added Driver Engagement Report download in DIEV Dashboard — dev complete, pending test</span></li>
+    </ul>
+
+    <div class="tag other">其他 Others</div>
+    <ul>
+      <li>IOT 账号火山引擎国际短信申请已提交，预计一周内反馈
+        <span class="en">IOT account VolcEngine international SMS application submitted; feedback expected within one week</span></li>
+      <li>日本 T2 HERE 平台 ETA 时间调研完整，已整理文档
+        <span class="en">Japan T2 HERE platform ETA research complete; documentation organized</span></li>
+    </ul>
+
+    <div class="tag plan">下周计划 Next Week</div>
+    <ul>
+      <li><span class="code">TRF-6247</span> Check-Out Auto Barrier 系列 — 测试完成
+        <span class="en">TRF-6247 Check-Out Auto Barrier series — test complete</span></li>
+      <li><span class="code">TRF-6266</span> 独立 YMS 设备编号修改同步 — 测试完成
+        <span class="en">TRF-6266 Standalone YMS equipment number sync — test complete</span></li>
+      <li><span class="code">TRF-6698</span> Email Agent Load 导入双向通知 — 测试完成
+        <span class="en">TRF-6698 Email Agent Load import bidirectional notification — test complete</span></li>
+      <li><span class="code">TRF-6726</span> Carrier Portal Driver Engagement Report — 测试完成
+        <span class="en">TRF-6726 Carrier Portal Driver Engagement Report — test complete</span></li>
+    </ul>
+
+    <div class="tag risk">⚠ 当前卡点 / 风险点 Risks &amp; Blockers</div>
+    <ul>
+      <li>大量 issue 集中提测，测试资源不足
+        <span class="en">Large volume of issues submitted for testing simultaneously; insufficient test resources</span></li>
+    </ul>
+  </div>
+
+  <!-- IOT -->
+  <div class="module">
+    <h3>IOT — 物联网平台 &amp; 视觉算法</h3>
+
+    <div class="tag dev">开发中 In Development</div>
+    <ul>
+      <li><b>【边缘盒子】</b>边缘盒子 NPU 利用率优化，解决 NPU 利用不完整问题
+        <span class="en">[Edge Box] Edge box NPU utilization optimization; resolved incomplete NPU usage</span></li>
+      <li><b>【边缘盒子】</b>车位占用配置和检测功能优化，降低配置难度，提升检测准确度
+        <span class="en">[Edge Box] Parking occupancy config and detection optimization; reduced setup complexity, improved accuracy</span></li>
+      <li><b>【集装箱号识别】</b>数据集治理与基准构建：完成 YOLO/PaddleOCR 训练结果汇总及跨后端精度复核，沉淀 883 张人工真值主测试基准集
+        <span class="en">[Container ID] Dataset governance &amp; benchmark: YOLO/PaddleOCR training summary and cross-backend accuracy review; built 883-image ground-truth benchmark set</span></li>
+      <li><b>【集装箱号识别】</b>FLASS YOLOv8-SL 检测模型训练与板端部署：完成 100 轮微调（Precision 97.50%、Recall 93.68%、mAP50 97.99%），完成 RK3588 FP16 RKNN 模型转换与部署
+        <span class="en">[Container ID] FLASS YOLOv8-SL training and board deployment: 100-epoch fine-tuning (P 97.50%, R 93.68%, mAP50 97.99%); RK3588 FP16 RKNN conversion and deployment complete</span></li>
+      <li><b>【集装箱号识别】</b>Container OCR 统一运行工程与 Web 控制台开发：统一推理服务工程，支持本地 ONNX Runtime 与 RK3588 RKNNLite 双后端切换；完成 React + TypeScript 前端控制台开发
+        <span class="en">[Container ID] Unified OCR inference service with local ONNX Runtime / RK3588 RKNNLite dual backend; React + TypeScript console developed</span></li>
+      <li><b>【Cubework】</b>组件导出图片（IOT）、跳转认证编辑对接（GIS）功能细化需求处理
+        <span class="en">[Cubework] Component export image (IOT) and auth edit redirect integration (GIS) refinement</span></li>
+      <li><b>【Cubework】</b>GenUI 功能边界梳理与扩展，结合 DIEV 需求进行技术调研
+        <span class="en">[Cubework] GenUI functional boundary review and extension; tech research aligned with DIEV requirements</span></li>
+    </ul>
+
+    <div class="tag testing">测试中 In Testing</div>
+    <ul>
+      <li>边缘盒子 4 场景 3 轮性能测试完成并输出测试报告
+        <span class="en">Edge box 4-scenario 3-round performance test complete with test report delivered</span></li>
+      <li>箱号识别多帧融合准确率由 81.65% 提升至 85.62%，事件级准确率由 68.60% 提升至 70.43%
+        <span class="en">Container ID multi-frame fusion accuracy improved from 81.65% to 85.62%; event-level accuracy from 68.60% to 70.43%</span></li>
+    </ul>
+
+    <div class="tag released">已完成 / 已上线 Released</div>
+    <ul>
+      <li><b>【边缘盒子】</b>yms-box 新版本包（含激活顺序及配置包原子落盘优化）已验证完成，等待交付厂家
+        <span class="en">[Edge Box] yms-box new package (activation sequence + atomic config write optimization) validated; pending vendor delivery</span></li>
+      <li><b>【集装箱号识别】</b>完成《FLASS YOLO + RapidOCR 箱号识别验证报告》交付
+        <span class="en">[Container ID] FLASS YOLO + RapidOCR container ID recognition validation report delivered</span></li>
+      <li><b>【集装箱号识别】</b>沉淀 RK3588 端侧服务发布与排障操作规范，固化构建、上传、systemd 自启动与端口验收流程
+        <span class="en">[Container ID] RK3588 edge service deployment and troubleshooting SOP documented; build/upload/systemd/port validation process standardized</span></li>
+    </ul>
+
+    <div class="tag plan">下周计划 Next Week</div>
+    <ul>
+      <li>编制视觉识别与云边协同方案（新增需求下达、安装任务管理、激活接入 H5 功能）
+        <span class="en">Draft vision recognition and cloud-edge collaboration plan (requirement dispatch, install task management, H5 activation integration)</span></li>
+      <li>配套产品功能设计及 PRD 编制
+        <span class="en">Product feature design and PRD documentation</span></li>
+      <li>基于仿真视频串联整个模型识别链路
+        <span class="en">End-to-end model recognition pipeline validated on simulated video</span></li>
+      <li>RK3588 现场联调与长稳验证：接入真实多路 RTSP 摄像头，验证多路轮询推理稳定性
+        <span class="en">RK3588 on-site integration and stability test: multi-channel RTSP camera input, polling inference stability validation</span></li>
+      <li>识别链路长尾耗时优化，探索结合业务预约箱号先验降低误识
+        <span class="en">Long-tail latency optimization; explore using appointment-booked container ID as prior to reduce misrecognition</span></li>
+    </ul>
+  </div>
+
+  <!-- LMS / Recruit / IAM / Box -->
+  <div class="module">
+    <h3>LMS · Recruit · IAM/Central · Box</h3>
+
+    <div class="tag dev">开发中 In Development</div>
+    <ul>
+      <li><b>【IAM】</b><span class="code">RP-1635</span> 新增联想 ADFS 单点登录，支持邮箱匹配及自动开户，开发中
+        <span class="en">[IAM] RP-1635 Lenovo ADFS SSO: email matching and auto account creation — in development</span></li>
+      <li><b>【IAM】</b><span class="code">RP-1545</span> IAM 角色权限配置流程交互优化 &amp; 登录页体验改版，开发中
+        <span class="en">[IAM] RP-1545 Role permission config UX optimization &amp; login page redesign — in development</span></li>
+      <li><b>【IAM】</b><span class="code">RP-1762</span> 角色用户绑定管理（搜索添加、移除及统一保存）、<span class="code">RP-1763</span> 移除 Role Permission 菜单并配置旧路由重定向，开发中
+        <span class="en">[IAM] RP-1762 Role-user binding management (search/add/remove/save); RP-1763 remove Role Permission menu with legacy redirect — in development</span></li>
+      <li><b>【Box / IoT】</b>box PoE 摄像头自动接入方案设计及验证，进度 90%
+        <span class="en">[Box/IoT] box PoE camera auto-connect scheme design and validation — 90%</span></li>
+    </ul>
+
+    <div class="tag testing">已提测 / 测试中 In Testing</div>
+    <ul>
+      <li><b>【IAM】</b><span class="code">RP-1761</span> 角色新增、编辑分步弹窗及多应用权限配置、<span class="code">RP-1760</span> 角色列表信息增强及绑定用户展示 — 已提测
+        <span class="en">[IAM] RP-1761 Role add/edit step dialog and multi-app permission config; RP-1760 role list enhancement with bound user display — submitted</span></li>
+      <li><b>【IAM】</b><span class="code">RP-1757</span> 新增批量查询租户下多用户角色接口（DIEV 2.0 Accounts 页面使用）、<span class="code">RP-1743</span> IAM username 支持修改变更、<span class="code">RP-1549</span> Changelog 记录 API 调用各类动作的修改日志 — 已提测
+        <span class="en">[IAM] RP-1757 batch query user roles under tenant (for DIEV 2.0 Accounts); RP-1743 IAM username modification; RP-1549 API call action changelog — submitted</span></li>
+      <li><b>【LMS】</b><span class="code">RP-1734</span> 打卡排班真实排班接口（替换原有接口）— 已提测
+        <span class="en">[LMS] RP-1734 Real scheduling API replacing existing interface — submitted</span></li>
+      <li><b>【Recruit】</b><span class="code">RP-1699</span> Recruit 支持用户限额配置、<span class="code">RP-1753</span> 人才库支持按 profile name 搜索 — 待 PO 验收
+        <span class="en">[Recruit] RP-1699 user quota config; RP-1753 talent pool search by profile name — pending PO acceptance</span></li>
+    </ul>
+
+    <div class="tag released">已上线 / 已完成 Released</div>
+    <ul>
+      <li><b>【Box / IoT】</b>IoT 厢号识别小模型微调完成
+        <span class="en">[Box/IoT] IoT container ID recognition small model fine-tuning complete</span></li>
+      <li><b>【Box / IoT】</b>RK3588 盒子 6 路与 12 路视频接入及动态监测开启，资源占用情况测试完成
+        <span class="en">[Box/IoT] RK3588 6-channel and 12-channel video ingestion with dynamic monitoring; resource usage test complete</span></li>
+      <li><b>【Box / IoT】</b>车位占用情况目标检测算法优化完成
+        <span class="en">[Box/IoT] Parking occupancy object detection algorithm optimization complete</span></li>
+      <li><b>【IAM】</b><span class="code">RP-1756</span> 账号使用正确密码无法登录（Bad credentials）修复，已关闭
+        <span class="en">[IAM] RP-1756 account login failure with correct password (Bad credentials) fixed — closed</span></li>
+      <li><b>【IAM】</b><span class="code">RP-1663</span> 申请 IAM 登录的公司名、租户编码及租户名信息，已关闭
+        <span class="en">[IAM] RP-1663 IAM login application with company name, tenant code and name — closed</span></li>
+      <li><b>【IAM】</b><span class="code">RP-1627</span> 企业微信免登录 IAM，已关闭
+        <span class="en">[IAM] RP-1627 WeCom SSO for IAM — closed</span></li>
+      <li><b>【LMS】</b><span class="code">RP-1195</span> Team Management Agent，已关闭
+        <span class="en">[LMS] RP-1195 Team Management Agent — closed</span></li>
+      <li><b>【LMS】</b><span class="code">RP-1748</span> Requisition AI 智能分配 Agency、<span class="code">RP-1751</span> Requisition 通知功能（站内信）— 已完成验收并上线
+        <span class="en">[LMS] RP-1748 Requisition AI agency assignment; RP-1751 Requisition in-app notification — accepted and deployed</span></li>
+      <li><b>【LMS】</b><span class="code">RP-1767</span> 打卡排班真实排班接口 WMS App 端适配，已完成
+        <span class="en">[LMS] RP-1767 Real scheduling API WMS App adaptation — complete</span></li>
+      <li><b>【Recruit】</b><span class="code">RP-1745</span> Robots 文件包含全部招聘中职位详情页链接，已关闭
+        <span class="en">[Recruit] RP-1745 robots file includes all active job detail page links — closed</span></li>
+      <li><b>【Recruit】</b>Prod 环境简历报告生成失败问题已解决并上线
+        <span class="en">[Recruit] Prod resume report generation failure resolved and deployed</span></li>
+      <li><b>【Recruit】</b><span class="code">RP-1759</span> 非美国地区 Job 支持发起电话面试、<span class="code">RP-1758</span> 发布 Job 后默认开启 AI 视频面试及智能判定开关 — 已完成
+        <span class="en">[Recruit] RP-1759 non-US job phone interview support; RP-1758 default AI video interview and smart judgment toggle on job publish — complete</span></li>
+      <li><b>【Recruit】</b><span class="code">RP-1727</span> AI 面试邀请冻结主账户积分、面试结束后扣除子账号积分问题修复，已完成
+        <span class="en">[Recruit] RP-1727 AI interview invite freezing main account credits and deducting sub-account credits after interview — fixed and complete</span></li>
+    </ul>
+
+    <div class="tag other">其他 Others</div>
+    <ul>
+      <li><b>【IAM / Admin】</b><span class="code">RP-1764</span> Admin 系统角色全量权限管理及编辑保护、<span class="code">RP-1765</span> 历史 Admin 角色数据排查与迁移、<span class="code">RP-1766</span> 原型登录页 Password / Email Code 双 Tab 改造 — 待排期
+        <span class="en">[IAM/Admin] RP-1764 full permission management &amp; edit protection; RP-1765 historical admin role data migration; RP-1766 login page dual-tab redesign — pending scheduling</span></li>
+    </ul>
+
+    <div class="tag plan">下周计划 Next Week</div>
+    <ul>
+      <li>完成 box PoE 摄像头自动接入方案验证闭环，推进厢号识别小模型落地应用
+        <span class="en">Complete box PoE camera auto-connect validation; advance container ID small model deployment</span></li>
+      <li>跟进 RK3588 盒子多路视频接入后现场资源占用表现，持续优化车位占用检测算法
+        <span class="en">Monitor RK3588 multi-channel resource usage on site; continue optimizing parking occupancy detection</span></li>
+      <li>推进 IAM 联想 ADFS 单点登录、角色权限配置流程与登录页改版开发，完成 changelog、username 变更及角色管理相关接口测试验收
+        <span class="en">Advance IAM Lenovo ADFS SSO, role permission config and login page redesign; complete changelog, username change and role management API test acceptance</span></li>
+      <li>推进 Admin 角色管理整套改造（列表信息增强、分步弹窗、用户绑定、菜单与旧路由重定向）
+        <span class="en">Advance full Admin role management refactor: list enhancement, step dialog, user binding, menu and legacy route redirect</span></li>
+      <li>跟进本周上线项（Recruit 电话面试与 AI 面试默认开关、LMS Requisition AI 分配与站内信、真实排班 App 端）线上运行情况，及时处理异常反馈
+        <span class="en">Monitor production stability of this week's releases (Recruit phone/AI interview toggles, LMS Requisition AI assignment, real scheduling App); handle any anomalies promptly</span></li>
+    </ul>
+  </div>
+
+
+  <!-- ===================== Linker ===================== -->
+  <h2 class="section-title linker">Linker</h2>
+
+  <div class="module">
+    <h3>OMS &amp; DI &amp; CP3.0 — 履约稳定性 &amp; 老系统维护 &amp; 客户门户 Fulfillment Stability · Legacy Maintenance · Client Portal</h3>
+
+    <div class="tag released">本周大盘概览<span class="count">本地登记 32 项 · DTS 闭环 58 项 · 生产核心 PR 44 项</span></div>
+    <ul>
+      <li>本地数据库登记完成 <b>32</b> 项；Jira DTS 平台 Closed/PO Review Pass/Released 闭环 <b>58</b> 项；GitHub 生产核心仓库合并交付 <b>44 项 PR</b>；当前在办任务共 <b>169</b> 项未完成（WIP 43 项，Backlog 126 项）
+        <span class="en">32 local DB entries; 58 Jira DTS items closed/PO Pass/Released; 44 core PRs merged; 169 open tasks (WIP 43, Backlog 126)</span></li>
+    </ul>
+
+    <!-- OMS -->
+    <div class="tag released">OMS 履约稳定性战线 本周完成<span class="count">18 项本地任务 + 44 项生产核心 PR</span></div>
+    <ul>
+      <li><b>缺货替代机制（Substitution Rules）端到端落地 <span class="milestone">核心架构重大交付</span></b>
+        <ul>
+          <li>规则中心新增 Substitution Rules，支持配置替代优先级、倍率折算与生效范围；分仓调度按替代规则调用替代品补足缺货，优先保障不可替代行（PR #2583, #2592, #2593, #2620）
+            <span class="en">Rule center: added Substitution Rules with priority, ratio, and scope config; warehouse split dispatches substitutes to fill stockouts, prioritizing non-substitutable lines</span></li>
+          <li>新增替代试算功能，对比使用/不使用替代的分仓结果差异；出库单与销售订单标出替代发货标识，出库回写带原商品信息（PR #2594, #2596, #2602, #2603）
+            <span class="en">Added substitution dry-run to compare split results with/without substitution; outbound orders labeled with substitution identifiers; write-back includes original item info</span></li>
+          <li>端到端闭环对账多退占用、分仓按库存池记账；发布缺货替代中英文功能介绍、操作手册与底层原理全套文档（PR #2604, #2606, #2613）
+            <span class="en">End-to-end reconciliation of over-return occupancy and inventory pool accounting; published full CN/EN substitution docs, operation manual and architecture guide</span></li>
+        </ul>
+      </li>
+      <li><b>PIM 商品中心与 Amazon 多渠道建品闭环</b>
+        <ul>
+          <li>打通 Amazon 商品全量及增量同步与结果追踪；支持从 OMS 商品直接发布到 Amazon Listing 并逐 SKU 回显发布结果（任务 #17, #360, #516，PR #2557, #2584）
+            <span class="en">Amazon product full/incremental sync with result tracking; publish OMS products directly to Amazon Listing with per-SKU result display</span></li>
+          <li>包裹配置层级收敛至通用，重构序列号管理配置与前置影响分析；季节指数支持 Excel 批量导入（任务 #317, #441，PR #2469, #2522）
+            <span class="en">Package config converged to generic level; serial number config refactored; seasonal index Excel batch import supported</span></li>
+        </ul>
+      </li>
+      <li><b>主数据安全、履约出入库与生产稳定性加固</b>
+        <ul>
+          <li>彻底修复用户管理列表跨租户数据串混缺陷，筑牢多租户数据安全防线（任务 #469，PR #2475）
+            <span class="en">Fixed cross-tenant user data leakage in user management list; reinforced multi-tenant data isolation</span></li>
+          <li>出库单人工补录发货凭证全面支持装箱与 UCC 明细，解决 WMS 偶发缺 DC 时无法生成完整装箱数据的生产痛点（任务 #439，PR #2363）
+            <span class="en">Outbound manual receipt supports full packing and UCC details; resolves production pain of incomplete packing data when WMS DC is missing</span></li>
+          <li>修复 Shopify 增量同步水位停滞死循环、ON_HOLD 履约单发货回传自动延迟重试、收货分类新增 4 个内置值；美属关岛等跨海地址直线测距平滑容错（任务 #471，PR #2566, #2598, #2600, #2605, #2615, #2619）
+            <span class="en">Fixed Shopify incremental sync watermark deadlock, ON_HOLD order delivery auto-retry, 4 built-in receipt categories; Guam and overseas address straight-line distance fallback</span></li>
+        </ul>
+      </li>
+      <li><b>CMS 海外内容营销与 Agent 工作台闭环（攻坚 8 项 DTS）</b>
+        <ul>
+          <li>接入新 Agent 工作台的图文、成片发布与视频创作；内容库接入 AI 社媒写稿与选稿；支持 20 秒文生视频与单图生视频；支持 X 直连账号发布原生视频与视频卡片右侧预览（DTS-11859, DTS-11876, DTS-11885, DTS-11894）
+            <span class="en">New Agent workbench integration for media/video content; AI social copywriting and selection; 20s text-to-video and single-image video; X native video + card preview (DTS-11859/11876/11885/11894)</span></li>
+          <li>压缩 IAM 用户详情响应消除 CMS 权限检查超时；修复 Agent 查询与发布鉴权超时；发布结果回传补齐社交帖子直达链接（DTS-11861, DTS-11864, DTS-11879, DTS-11895）
+            <span class="en">Compressed IAM user detail response to eliminate CMS permission check timeout; fixed Agent query/publish auth timeout; added social post direct links to publish result callback</span></li>
+        </ul>
+      </li>
+    </ul>
+
+    <!-- DI -->
+    <div class="tag released">DI 老系统维护战线 本周完成<span class="count">9 项本地任务 + Jira 闭环 11 项</span></div>
+    <ul>
+      <li><b>存量大客户履约保障与接口加固</b>
+        <ul>
+          <li>Glory 大客户 PO 批量创建调拨单（TO）顺利上线；shipmethod mapping 与 GloryWisdom Retailer Mapping 精准匹配规则上线；新增库存规则配置闭环；输出 Glory 项目文档与交接汇总清单（DTS-11728、DTS-11694、DTS-11816、DTS-11535、DTS-11904）
+            <span class="en">Glory PO batch TO creation deployed; shipmethod mapping and GloryWisdom Retailer Mapping rules live; inventory rules closed; Glory project handover document produced</span></li>
+          <li>排查并解决 OUAI V3 线上拉单 tracking 回传 flow 卡阻，全面提速 The Ouai 物流轨迹同步（任务 #518, #519，DTS-11888）
+            <span class="en">Resolved The Ouai tracking callback flow blockage; fully accelerated Ouai logistics tracking sync</span></li>
+          <li>优化 NetSuite 并发控制，解决大客户单据流程积压阻塞（DTS-11893）；Stron Walmart DSV 导单增加重复记录校验与 ACK 补偿兜底（DTS-11863）
+            <span class="en">Optimized NetSuite concurrency control to unblock large client document backlog; added Stron Walmart DSV dedup validation and ACK compensation</span></li>
+          <li>完成 Amazon V2/V3 Staging 和 Prod 环境密钥更新；Amazon FBM 创建 shipping label 增加 lineNo 非空前置校验（任务 #510, #528）
+            <span class="en">Amazon app key update across V2/V3 Staging and Prod; FBM shipping label creation added lineNo non-null pre-check</span></li>
+        </ul>
+      </li>
+      <li><b>OMS V3 基础服务与底层性能优化</b>
+        <ul>
+          <li>Event Log 单号自动跨月全局检索上线（任务 #342，DTS-11685）
+            <span class="en">Event Log auto cross-month order number search deployed</span></li>
+          <li>移除未使用依赖，彻底消除后台定时任务扫描 Redis KEYS 引发的告警与连接阻塞（任务 #484，DTS-11857）
+            <span class="en">Removed unused dependency; eliminated Redis KEYS scan alerts and connection blocking in background jobs</span></li>
+          <li>修复羊毛客户 PO 因 SKU 不存在创建失败时前台与邮件未展示具体缺失 SKU 编码（DTS-11734）；销售订单分仓单取消时隐藏 Retry 按钮与 Allocate Failed 标签（任务 #225，DTS-11615）
+            <span class="en">Fixed missing SKU code not shown in frontend/email on PO creation failure; hid Retry button and Allocate Failed label on split order cancellation</span></li>
+        </ul>
+      </li>
+      <li><b>Retailer 自动化规则与库存同步治理</b>
+        <ul>
+          <li>修复未开启库存同步的仓库仍出现在 Inventory Source 可选列表中的问题；扩大 Schedule Push 时间输入框焦点区域（任务 #507，DTS-11877）
+            <span class="en">Fixed warehouse without sync enabled still appearing in Inventory Source list; enlarged Schedule Push time input focus area</span></li>
+          <li>修复 Retailer Mapping 规则冲突校验底层判定逻辑，避免合法规则被误判阻断（DTS-11855）
+            <span class="en">Fixed Retailer Mapping conflict validation logic to prevent valid rules being incorrectly blocked</span></li>
+        </ul>
+      </li>
+    </ul>
+
+    <!-- CP3.0 -->
+    <div class="tag released">CP3.0 战线 本周完成<span class="count">5 项本地任务 + Jira 交付/验收 30+ 项</span></div>
+    <ul>
+      <li><b>账号权限体系深化与多租户架构交付</b>
+        <ul>
+          <li>CP-Admin 端支持直接代主账号配置用户权限及角色（DTS-11751, DTS-11762, DTS-11712）；完成第二批 User 导入前客户子账号角色初始化导入（DTS-11769）；Portal 端账号管理及权限配置优化闭环（DTS-11716）
+            <span class="en">CP-Admin can configure user permissions/roles on behalf of main accounts; 2nd batch sub-account role init import complete; Portal account management optimization closed</span></li>
+          <li>调整 Admin 及 Portal 端主子账号权限配置时的 Facility 查询及校验逻辑（DTS-11733）；Admin 端支持为 SBFH 客户主账号配置权限时关联设置 Location（DTS-11840）
+            <span class="en">Adjusted Facility query/validation logic for admin/portal permission config; SBFH main account Location association in Admin supported</span></li>
+          <li>完成 Buzz 服务单实例多租户隔离与部署适配（DTS-11742）；申请正式环境域名、Redis 与 S3 存储闭环（DTS-11830）
+            <span class="en">Buzz service single-instance multi-tenant isolation deployed; production domain, Redis and S3 storage provisioning closed</span></li>
+        </ul>
+      </li>
+      <li><b>内测集中攻坚与核心模块质量清零（PO 验收 18 项 + Closed 6 项）</b>
+        <ul>
+          <li>Inbound 模块：修复 Inquiry 校验提示、子页面日期控件参数传递、Schedule Summary 动态加载失败、Receipt Entry Shipping Method 下拉缺失、Put Away Report Item 筛选失效（DTS-10647, DTS-10650, DTS-10662, DTS-10624, DTS-10627）
+            <span class="en">Inbound: fixed Inquiry validation message, subpage date param, Schedule Summary dynamic load failure, Receipt Entry Shipping Method dropdown, Put Away Report Item filter</span></li>
+          <li>Outbound 模块：修复全仓报表无法导出（DTS-11891）、Order Carrier Update 筛选（DTS-10540）、Order Entry 下拉缺失与数据重复（DTS-10541）、Freight Quote 搜索逻辑异常（DTS-10543）
+            <span class="en">Outbound: fixed full-warehouse report export, Order Carrier Update filter, Order Entry dropdown issues, Freight Quote search logic</span></li>
+          <li>Inventory 模块：修复英文页面「打开菜单」中文显示（DTS-10601）、Adjust ID 精确搜索不生效（DTS-10595）、Item 不存在不返回 No data（DTS-10592）等 9 项筛选与下拉缺陷
+            <span class="en">Inventory: fixed "打开菜单" Chinese text in English page, Adjust ID exact search, Item no-data display, and 9 filter/dropdown defects</span></li>
+        </ul>
+      </li>
+      <li><b>业务功能演进与协同对接</b>
+        <ul>
+          <li>支持在 CP3.0 中直接预览并下载 Return Label，提升退货逆向物流体验（DTS-11887, DTS-11839）
+            <span class="en">Return Label preview and download supported in CP3.0 for improved reverse logistics experience</span></li>
+          <li>上线 Inventory Status 自定义表格功能（CRM-9136）；CP3.0 接入 YMS Entry，支持实时追踪车辆进出场记录（DTS-11624）
+            <span class="en">Inventory Status custom table live; CP3.0 integrated with YMS Entry for real-time vehicle in/out tracking</span></li>
+          <li>完成 AI Chat 模块租户切换的数据隔离处理（DTS-11690）；修复 Outbound 编辑订单修改 Ship From 仓库时弹窗无法选中的阻塞缺陷（DTS-11609）
+            <span class="en">AI Chat tenant switch data isolation handled; fixed Outbound Ship From warehouse selection popup blocking defect</span></li>
+        </ul>
+      </li>
+    </ul>
+
+    <!-- 下周计划 -->
+    <div class="tag plan">下周计划 Next Week（Dec 07 – Dec 11）</div>
+    <ul>
+      <li><b>OMS 履约稳定性</b>
+        <ul>
+          <li>渠道扩展：持续攻坚 Amazon FBM 自履约与转 FBA 全链路；推进从 Amazon 商品列表导入 OMS 商品与主数据；推进 Buy Label BFF 项目建设
+            <span class="en">Channel expansion: Amazon FBM self-fulfillment and FBA pipeline; Amazon product import to OMS; Buy Label BFF project</span></li>
+          <li>履约调度与运维工具链：运营端支持调试单据检索与逻辑删除工具；深化分仓策略支持多档库存口径落地；出入库单按单据类型配置是否发送 DC/RC
+            <span class="en">Dispatch toolchain: debug doc search and logical delete; multi-level inventory quota in split strategy; DC/RC send config by document type</span></li>
+          <li>12/11（周五）：Amazon 商品导入与自履约转 FBA 链路就绪；运营端运维工具上线；出入库单 DC/RC 规则就绪
+            <span class="en">12/11 (Fri): Amazon product import and FBM→FBA pipeline ready; ops tooling live; DC/RC config rule ready</span></li>
+        </ul>
+      </li>
+      <li><b>DI 老系统维护</b>
+        <ul>
+          <li>攻坚 Amazon 1P PO 采购单详情获取接口联调与下发闭环；推进 Amazon FBA 全链路解决方案；推进 1P PO retailer DC mapping 脚本落地
+            <span class="en">Amazon 1P PO detail API integration; Amazon FBA full pipeline; 1P PO retailer DC mapping script</span></li>
+          <li>跟进 Glory 客户推单前 Retailer 有效性校验提测与闭环；Glory 项目文档与未关闭 Ticket 全面承接过渡
+            <span class="en">Glory pre-push Retailer validity validation test closure; full Glory project handover</span></li>
+          <li>推进 OMS V3 库存查询性能优化；新增 PO 列表及详情页 Update Time 展示；排查拆单下发成功后 sendUpdateKafka 超时导致状态被误覆盖为 EXCEPTION 缺陷
+            <span class="en">OMS V3 inventory query performance optimization; PO Update Time display; fix sendUpdateKafka timeout causing EXCEPTION status override after split order dispatch</span></li>
+          <li>12/11（周五）：Amazon 1P PO 接口联调完成；Glory 推单校验闭环与项目交接平稳过渡；OMS V3 库存查询性能优化上线
+            <span class="en">12/11 (Fri): Amazon 1P PO API done; Glory validation closure and handover; OMS V3 inventory query optimization live</span></li>
+        </ul>
+      </li>
+      <li><b>CP3.0 战线</b>
+        <ul>
+          <li>推进获取 Customer 接口增加租户返回值及主子账号数据隔离校验；CP-Admin 支持导入 SBFH 客户主账号权限及 location mapping
+            <span class="en">Customer API tenant return value and sub-account data isolation; SBFH main account permission and location mapping import</span></li>
+          <li>推进 Shipper Portal 核心 Shipment 功能迁移至 CP3.0；Claim 模块 TMS 2.0 相关接口切换至 FMS
+            <span class="en">Migrate Shipper Portal core Shipment features to CP3.0; switch Claim module TMS 2.0 APIs to FMS</span></li>
+          <li>推进 CP3.0 Inbound/Outbound 数据源及创建接口从 WMS 切换到 OMS V4；新增 Fulfillment Cost 字段及对接 BNP Charge Line Item；Outbound 列表新增 Gate Check-In/Out 字段
+            <span class="en">CP3.0 Inbound/Outbound data source switch from WMS to OMS V4; Fulfillment Cost field and BNP charge integration; Outbound Gate Check-In/Out fields</span></li>
+          <li>内测缺陷集中清零：Inbound 表头固定/Export/多选/分页；Outbound Tab 切换状态丢失与表单校验；MTD Received 查询超时
+            <span class="en">Internal QA defect clearance: Inbound table header/export/multi-select/pagination; Outbound tab state loss and form validation; MTD Received timeout</span></li>
+          <li>12/11（周五）：Shipper Portal Shipment 迁移与 Location 绑定就绪；Inbound/Outbound 数据源切换 OMS V4 启动；高频内测交互缺陷集中清零
+            <span class="en">12/11 (Fri): Shipper Portal Shipment migration and Location binding ready; Inbound/Outbound OMS V4 switch kickoff; high-frequency QA defects cleared</span></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    Nov 30 – Dec 04, 2026 · IDC &amp; Linker Weekly Report · Reporter: Coco Wang · PM Team · Internal Only
+  </div>
+
+</div>
+</body>
+</html>

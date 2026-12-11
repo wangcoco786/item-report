@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Weekly Report 周报 — IDC · W50</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: #f8f9fa; color: #1f2430; line-height: 1.7;
+    padding: 32px 16px;
+  }
+  .page {
+    max-width: 980px; margin: 0 auto; background: #fff;
+    box-shadow: 0 4px 24px rgba(0,0,0,.08); border-radius: 16px;
+    padding: 48px 56px 40px;
+  }
+  .header {
+    text-align: center; padding-bottom: 24px; margin-bottom: 28px;
+    border-bottom: 3px solid #c0392b;
+  }
+  .header h1 { font-size: 28px; font-weight: 800; color: #1a1a2e; letter-spacing: 1px; }
+  .header .meta { margin-top: 10px; font-size: 14px; color: #6b7280; }
+
+  .section-title {
+    font-size: 20px; font-weight: 800; color: #fff;
+    padding: 10px 20px; border-radius: 8px; margin: 32px 0 18px;
+  }
+  .section-title.idc { background: linear-gradient(135deg, #c0392b, #e74c3c); }
+
+  .module { margin-bottom: 28px; padding-left: 4px; }
+  .module h3 {
+    font-size: 16px; font-weight: 700; color: #2c3e50;
+    padding: 8px 0 8px 14px; border-left: 4px solid #c0392b; margin-bottom: 12px;
+  }
+
+  .tag {
+    display: inline-block; font-size: 12px; font-weight: 700;
+    padding: 4px 12px; border-radius: 4px; margin: 14px 0 8px; color: #fff;
+  }
+  .tag.released { background: #27ae60; }
+  .tag.testing  { background: #2980b9; }
+  .tag.dev      { background: #e67e22; }
+  .tag.done     { background: #27ae60; }
+  .tag.other    { background: #7f8c8d; }
+  .tag.plan     { background: #8e44ad; }
+  .tag.risk     { background: #c0392b; }
+
+  ul { margin: 6px 0 6px 24px; }
+  li { font-size: 14px; margin: 8px 0; }
+  li .code { color: #c0392b; font-weight: 700; font-size: 13px; }
+  li .en { display: block; color: #7f8c8d; font-size: 12.5px; margin-top: 2px; font-style: italic; }
+  li ul { margin: 4px 0 4px 20px; }
+  li ul li { font-size: 13px; color: #555; list-style: circle; margin: 4px 0; }
+
+  .milestone {
+    background: #fff3cd; color: #856404; font-size: 11px; font-weight: 700;
+    padding: 2px 8px; border-radius: 4px; margin-left: 6px;
+  }
+  .count {
+    background: #e8f4fd; color: #2980b9; font-size: 12px; font-weight: 600;
+    padding: 2px 8px; border-radius: 4px; margin-left: 4px;
+  }
+  .count.green { background: #eafaf1; color: #27ae60; }
+
+  .footer {
+    margin-top: 32px; padding-top: 16px; border-top: 1px solid #e5e7eb;
+    font-size: 12px; color: #9ca3af; text-align: center;
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .page { box-shadow: none; border-radius: 0; max-width: 100%; padding: 20px 28px; }
+    .section-title, .tag, .milestone, .count { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: A4; margin: 12mm; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <h1>Weekly Report 周报 — IDC · W50</h1>
+    <div class="meta">Dec 07 – Dec 11, 2026 （2026年12月07日 – 12月11日）</div>
+    <div class="meta">Reporter 汇报人：Coco Wang · PM Team</div>
+  </div>
+
+  <!-- ===================== IDC ===================== -->
+  <h2 class="section-title idc">IDC</h2>
+
+  <!-- APS -->
+  <div class="module">
+    <h3>APS — Labor Planning &amp; Scheduling 人员调度系统</h3>
+
+    <div class="tag dev">开发中 In Development</div>
+    <ul>
+      <li>人员调度和超员申请模块自动化
+        <span class="en">Automation for staff scheduling and overage request modules</span></li>
+    </ul>
+
+    <div class="tag testing">已提测 / 测试中 In Testing</div>
+    <ul>
+      <li><span class="code">APS-1693</span> 优化 Team Task Assign
+        <span class="en">Team Task Assignment optimization</span></li>
+    </ul>
+
+    <div class="tag done">测试完成 Test Passed</div>
+    <ul>
+      <li><span class="code">APS-1692</span> Kafka 优化
+        <span class="en">Kafka optimization</span></li>
+      <li><span class="code">APS-1694</span> 切换仓库刷新 config
+        <span class="en">Config refresh on warehouse switch</span></li>
+      <li><span class="code">APS-1670</span> Task Assignment 增加排序小按钮
+        <span class="en">Task Assignment — added sort toggle button</span></li>
+    </ul>
+
+    <div class="tag other">其他 Others</div>
+    <ul>
+      <li>梳理 APS 现有的业务和功能
+        <span class="en">Sorted out existing APS business logic and feature inventory</span></li>
+      <li>基于 <span class="code">APS-1670</span> 在 Preview/Staging 环境完成 10W+ 量级数据压测
+        <span class="en">Completed 100K+ data load test on Preview/Staging for APS-1670</span></li>
+      <li>基于上个 Sprint 发布内容更新完善 APS 本体
+        <span class="en">Updated and refined APS core agent based on last sprint release</span></li>
+      <li>持续跟进 Kafka 内存尖峰原因排查
+        <span class="en">Continued investigation of Kafka memory spike root cause</span></li>
+    </ul>
+
+    <div class="tag plan">下周计划 Next Week</div>
+    <ul>
+      <li>人员调度和超员申请模块自动化
+        <span class="en">Automation for staff scheduling and overage request modules</span></li>
+      <li><span class="code">APS-1671</span> Dock 数据改接 YMS Location
+        <span class="en">APS-1671 Dock data source switched to YMS Location</span></li>
+    </ul>
+
+    <div class="tag risk">⚠ 当前卡点 / 风险点 Risks &amp; Blockers</div>
+    <ul>
+      <li>Kafka 消费进程间歇性内存尖峰（Max 1.91 GiB，接近 Limit 2 GiB）；针对性优化（<span class="code">APS-1692</span>）已通过测试，待周一上线后观察线上效果是否收敛
+        <span class="en">Kafka consumer intermittent memory spike (max 1.91 GiB, near 2 GiB limit); targeted optimization (APS-1692) test-passed, monitoring convergence after Monday release</span></li>
+    </ul>
+  </div>
+
+  <!-- YMS -->
+  <div class="module">
+    <h3>YMS — Yard Management System 院场管理系统</h3>
+
+    <div class="tag released">已上线 Released<span class="count green">4 项</span></div>
+    <ul>
+      <li><span class="code">TRF-6752</span> DIEV 认证流程：园区限拍区域 GPS 强制检查，开启后阻止司机在园区内拍照（SP-79 联动）
+        <span class="en">DIEV auth flow: GPS-enforced no-photo zone in yard; blocks driver photo capture when enabled (linked SP-79)</span></li>
+      <li><span class="code">TRF-6619</span> 优化 entryTicket 反向关联 &amp;&amp; 绑定 appointment 能力
+        <span class="en">Optimized entryTicket reverse association and appointment binding capability</span></li>
+      <li><span class="code">TRF-6728</span> 排查 Equipment SLA Report exceedance-summary 查询超时问题 &amp;&amp; 优化查询逻辑
+        <span class="en">Investigated Equipment SLA Report exceedance-summary query timeout and optimized query logic</span></li>
+      <li><span class="code">TRF-6805</span> YMS 云端为 YMS-Box 下发车道消息时添加车道方向，YMS-Box 做兼容
+        <span class="en">YMS cloud adds lane direction to messages sent to YMS-Box; YMS-Box adapted for compatibility</span></li>
+    </ul>
+
+    <div class="tag testing">开发中 / 测试中 In Dev / Testing</div>
+    <ul>
+      <li><span class="code">TRF-6730</span> YMS 多语言日语包支持，修复多语言遗漏项 — 70%
+        <span class="en">YMS Japanese language pack support, fixing missing i18n entries — 70%</span></li>
+      <li><span class="code">TRF-6772</span> DIEV 司机白名单自动过，设置默认过期时间（含自动插入与批量导入路径）— 100%，待测试
+        <span class="en">DIEV driver whitelist auto-pass with default expiry time (auto-insert and batch import) — 100%, pending test</span></li>
+      <li><span class="code">TRF-6821</span> DIEV 2.0 UI 自动化 — 60%
+        <span class="en">DIEV 2.0 UI automation — 60%</span>
+        <ul>
+          <li>完善 Web 主要菜单测试，覆盖查询、筛选及部分增删改流程</li>
+          <li>实现 Mobile 司机认证流程，包括创建 Job、获取短链、短信验证及车辆资料识别</li>
+          <li>优化测试报告，增加接口请求、参数和响应记录，完善页面截图</li>
+          <li>梳理测试覆盖范围，明确白名单、测试照片及人脸活体的验证边界</li>
+        </ul>
+      </li>
+      <li><span class="code">TRF-6650</span> Chefman 园区 Load 在 Gate Check Out 后再变为 Shipped 状态 — 测试中
+        <span class="en">TRF-6650 Chefman Load changes to Shipped after Gate Check Out — in testing</span></li>
+      <li><span class="code">TRF-6361</span> 司机在 ET 状态页点击地图查看从 Gate 到目标位置的路线 — 测试中
+        <span class="en">TRF-6361 Driver views Gate-to-destination route on ET status page map — in testing</span></li>
+      <li><span class="code">TRF-6744</span> 门卫在 App Check Out 时，Drop &amp; Hook 场景下按出场设备自动修正 Outbound Action，并校验设备关联的 Load、RN、Task、BOL — 开发完成，待测试
+        <span class="en">TRF-6744 App Check Out: auto-correct Outbound Action by exiting equipment in D&H scenario with Load/RN/Task/BOL validation — dev complete, pending test</span></li>
+      <li><span class="code">TRF-6352</span> 门卫在 App 执行 Gate Check Out 处理 Drop Off 类型 Entry Ticket 时，在设备验证步骤查看并按需修正落下设备当前库位 — 开发完成，待测试
+        <span class="en">TRF-6352 App Gate Check Out: view and correct dropped equipment location during device validation for Drop Off entry tickets — dev complete, pending test</span></li>
+      <li><span class="code">TRF-6802</span> YMS iOS Gate Check-In 根据配置判断是否发送引导短信给司机 — 开发 &amp;&amp; 测试完成
+        <span class="en">TRF-6802 YMS iOS Gate Check-In: configurable driver guidance SMS — dev and test complete</span></li>
+      <li><span class="code">TRF-6803</span> Carrier Portal：Load No 搜索框支持逗号分隔多 Load ID 批量查询 — 测试中
+        <span class="en">TRF-6803 Carrier Portal: Load No search supports comma-separated batch query — in testing</span></li>
+      <li><span class="code">TRF-6698</span> Email Agent Load 导入：未识别列名拦截 + 双向失败邮件通知 — 测试完成
+        <span class="en">TRF-6698 Email Agent Load import: unrecognized column interception + bidirectional failure notification — test complete</span></li>
+      <li><span class="code">TRF-6726</span> Carrier Portal：DIEV Dashboard 新增 Driver Engagement Report 下载功能 — 测试完成
+        <span class="en">TRF-6726 Carrier Portal: Driver Engagement Report download in DIEV Dashboard — test complete</span></li>
+      <li><span class="code">TRF-6131</span> 从 Load List 直接发起 Assign Dock 操作 — 测试中
+        <span class="en">TRF-6131 Assign Dock directly from Load List — in testing</span></li>
+      <li><span class="code">TRF-6755</span> Receipt 增加 Assigned Dock 和 Drop Off Destination — 待测试
+        <span class="en">TRF-6755 Receipt adds Assigned Dock and Drop Off Destination fields — pending test</span></li>
+      <li><span class="code">TRF-5026</span> 实现 iOS Shuttle Task 列表游标分页 — 测试完成
+        <span class="en">TRF-5026 iOS Shuttle Task list cursor pagination — test complete</span></li>
+      <li><span class="code">TRF-5439</span> 为 Gate Check-In / Check-Out 弹窗增加手动拍照 — 待测试
+        <span class="en">TRF-5439 Manual photo capture added to Gate Check-In/Out popup — pending test</span></li>
+      <li><span class="code">TRF-6773</span> 增加设备品牌管理页面 — 待测试
+        <span class="en">TRF-6773 Equipment brand management page — pending test</span></li>
+      <li><span class="code">TRF-6793</span> Ask AI 接入 CopilotKit 实现操作浏览器；AI Studio 接入会话管理 — 待测试
+        <span class="en">TRF-6793 Ask AI integrated with CopilotKit for browser control; AI Studio session management — pending test</span></li>
+    </ul>
+
+    <div class="tag plan">下周计划 Next Week</div>
+    <ul>
+      <li><span class="code">TRF-6650</span> Chefman Load Shipped 状态 — 测试完成
+        <span class="en">TRF-6650 Chefman Load Shipped status — test complete</span></li>
+      <li><span class="code">TRF-6131</span> 从 Load List 直接发起 Assign Dock — 测试完成
+        <span class="en">TRF-6131 Assign Dock from Load List — test complete</span></li>
+      <li><span class="code">TRF-6755</span> Receipt 增加 Assigned Dock 和 Drop Off Destination — 测试完成
+        <span class="en">TRF-6755 Receipt Assigned Dock and Drop Off Destination — test complete</span></li>
+      <li><span class="code">TRF-6772</span> DIEV 司机白名单默认过期时间 — 测试完成
+        <span class="en">TRF-6772 DIEV driver whitelist default expiry — test complete</span></li>
+    </ul>
+  </div>
+
+  <!-- IOT -->
+  <div class="module">
+    <h3>IOT &amp; DIEV — 物联网平台 &amp; 司机身份核验</h3>
+
+    <div class="tag dev">开发中 In Development</div>
+    <ul>
+      <li>IoT 平台工程骨架搭建：完成前后端 monorepo 初始化（后端多模块架构、ArchUnit 护栏、TDengine 时序库骨架及 React 前端壳），正在推进 IAM 登录鉴权接入与 Staging 环境配置联调
+        <span class="en">IoT platform scaffold: front/backend monorepo initialized (multi-module backend, ArchUnit guardrails, TDengine skeleton, React frontend shell); IAM auth integration and Staging config in progress</span></li>
+      <li>完成 IoT 平台新方案规划
+        <span class="en">IoT platform new architecture plan complete</span></li>
+      <li><span class="code">TRF-6794</span>（IoT H5：安装员局域网设备发现与 Site 绑定向导）完成需求评审，下周进入开发
+        <span class="en">TRF-6794 (IoT H5: installer LAN device discovery and Site binding wizard) requirements reviewed; dev starts next week</span></li>
+    </ul>
+
+    <div class="tag released">已完成 / 已上线 Released</div>
+    <ul>
+      <li>box PoE 网口摄像头现场入网组件与看板（onboarding-component、display 控制通道、屏幕看板）落地提交；配套现场入网方案、验证工具集与 DHCP 地基手册归档完成；210 实机完成验证
+        <span class="en">box PoE camera onboarding component and dashboard (onboarding-component, display control channel, screen dashboard) submitted; on-site onboarding plan, validation toolkit and DHCP manual archived; validated on 210 physical devices</span></li>
+      <li>yard-vision 混合园区厢号/拖车号识别能力升级完成（支持 ISO/NA10 与 2-7 字符北美拖车号无重训无序分离，统一混合 RKNN 模式文档与 CLI 参数）
+        <span class="en">yard-vision hybrid yard container/trailer ID recognition upgraded: supports ISO/NA10 and 2-7 char North American trailer numbers without retraining, with unified mixed RKNN mode docs and CLI params</span></li>
+      <li>完成工业双频 PoE 无线 AP 分级选型调研报告
+        <span class="en">Industrial dual-band PoE wireless AP tiered selection research report complete</span></li>
+      <li>完成 IoT H5 绑定流程、Coverage Setting 双摄方案、Spot 占用组合识别逻辑梳理及研发反馈确认
+        <span class="en">Confirmed IoT H5 binding flow, dual-camera Coverage Setting plan, and Spot occupancy combination detection logic with R&D feedback</span></li>
+      <li>完成 IoT 平台项目资料交接、设计文档与部署实施文档阅读；确认 IoT 团队情况和现有工作流程
+        <span class="en">IoT platform project handover, design docs and deployment docs reviewed; IoT team status and workflow confirmed</span></li>
+      <li>提交 <span class="code">TRF-6797</span>（IoT Console 导航栏文字截断修复）
+        <span class="en">Submitted TRF-6797 (IoT Console nav bar text truncation fix)</span></li>
+    </ul>
+
+    <div class="tag other">其他 Others — 三星需求跟进</div>
+    <ul>
+      <li>提交 <span class="code">TRF-6803</span>（Carrier Portal Load No 逗号分隔多 Load 批量查询）
+        <span class="en">Submitted TRF-6803 (Carrier Portal Load No comma-separated batch query)</span></li>
+      <li>在 Samsung EDI 群提醒三星方：Uber 在 Samsung 导入 load 前就已发送司机信息，导致大量匹配失败，建议调整工作流
+        <span class="en">Flagged to Samsung EDI group: Uber sends driver info before Samsung imports load, causing high match failure rate; recommended workflow adjustment</span></li>
+      <li>Whitelist 记录需设置 3 个月过期时间（三星要求每季度重新验证），已提交 issue 跟进
+        <span class="en">Whitelist records to have 3-month expiry (Samsung quarterly re-validation requirement); issue submitted for follow-up</span></li>
+      <li>DIEV 本体 Studio 维护操作演示，确认人工审核 Pass 需新增 History 记录而非修改原有记录；Google GIS 禁拍区域功能已上生产，准备 SOP
+        <span class="en">DIEV agent Studio maintenance demo; confirmed manual review Pass creates new History record (not modifying existing); Google GIS no-photo zone live in prod, SOP in preparation</span></li>
+      <li>与团队讨论在 YMS Admin 展示 AI 服务用量（图像识别、AI Agent 费用），用于向客户收费
+        <span class="en">Discussed displaying AI service usage (image recognition, AI Agent costs) in YMS Admin for client billing</span></li>
+    </ul>
+
+    <div class="tag plan">下周计划 Next Week</div>
+    <ul>
+      <li>推进 IoT 平台 IAM 登录鉴权联调、核心设备接入能力开发与 Staging 环境部署验证
+        <span class="en">Advance IoT platform IAM auth integration, core device onboarding dev, and Staging deployment verification</span></li>
+      <li>启动 <span class="code">TRF-6794</span>（IoT H5：安装员局域网设备发现与 Site 绑定向导）开发
+        <span class="en">Start development of TRF-6794 (IoT H5: installer LAN device discovery and Site binding wizard)</span></li>
+      <li>根据研发反馈完善 IoT H5 绑定流程、Coverage Setting 双摄方案、Spot 占用组合识别逻辑设计
+        <span class="en">Refine IoT H5 binding flow, dual-camera Coverage Setting, and Spot occupancy combination detection design based on R&D feedback</span></li>
+      <li>完成 Geofence GPS 禁拍区域配置 SOP 并发布到 request 群
+        <span class="en">Complete Geofence GPS no-photo zone configuration SOP and publish to request group</span></li>
+      <li>跟进 <span class="code">TRF-6802</span> / <span class="code">TRF-6803</span> 开发排期
+        <span class="en">Follow up on TRF-6802 / TRF-6803 development scheduling</span></li>
+      <li>与团队确定 AI 服务用量报表实现方案
+        <span class="en">Confirm AI service usage report implementation plan with team</span></li>
+    </ul>
+  </div>
+
+  <!-- LMS / Recruit / IAM / Box -->
+  <div class="module">
+    <h3>LMS · Recruit · IAM/Central · Box</h3>
+
+    <div class="tag dev">开发中 In Development</div>
+    <ul>
+      <li><b>【IAM】</b><span class="code">RP-1635</span> 新增联想 ADFS 单点登录，支持邮箱匹配及自动开户 — 测试中
+        <span class="en">[IAM] RP-1635 Lenovo ADFS SSO with email matching and auto account creation — in testing</span></li>
+      <li><b>【IAM】</b><span class="code">RP-1545</span> IAM 角色权限配置流程交互优化 &amp; 登录页体验改版 — 开发中
+        <span class="en">[IAM] RP-1545 Role permission config UX optimization &amp; login page redesign — in development</span></li>
+      <li><b>【IAM】</b><span class="code">RP-1762</span> 角色用户绑定管理（搜索添加、移除及统一保存）、<span class="code">RP-1763</span> 移除 Role Permission 菜单并配置旧路由重定向 — 开发中
+        <span class="en">[IAM] RP-1762 role-user binding management; RP-1763 remove Role Permission menu with legacy redirect — in development</span></li>
+    </ul>
+
+    <div class="tag testing">已提测 / 测试中 In Testing</div>
+    <ul>
+      <li><b>【IAM】</b><span class="code">RP-1659</span> Recruit 底层积分体系重构（共享租户积分池）：已完成独立发布分支合并与生产 DDL、18 租户历史数据迁移及全量核验 SQL 准备，待 DBA 执行后上线
+        <span class="en">[IAM] RP-1659 Recruit credit system refactor (shared tenant pool): release branch merged, production DDL ready, 18-tenant historical data migration and full verification SQL prepared; pending DBA execution</span></li>
+      <li><b>【IAM】</b><span class="code">RP-1760</span> 角色列表信息增强及绑定用户展示、<span class="code">RP-1761</span> 角色新增/编辑分步弹窗及多应用权限配置 — 已提测
+        <span class="en">[IAM] RP-1760 role list enhancement with bound user display; RP-1761 role add/edit step dialog and multi-app permission config — submitted</span></li>
+      <li><b>【IAM】</b><span class="code">RP-1757</span> 批量查询租户下多用户角色接口、<span class="code">RP-1743</span> IAM username 支持修改变更、<span class="code">RP-1549</span> Changelog 记录 API 调用修改日志、<span class="code">RP-1544</span> IAM 角色权限变更审计日志、<span class="code">RP-1749</span> Client 管理弹窗应用模糊搜索及保存修复 — 测试中
+        <span class="en">[IAM] RP-1757 batch user role query; RP-1743 username modification; RP-1549 API changelog; RP-1544 role permission audit log; RP-1749 Client mgmt popup fuzzy search fix — in testing</span></li>
+      <li><b>【LMS】</b><span class="code">RP-1737</span> LMS 人员技能标签 AI 自动解析 — 测试中
+        <span class="en">[LMS] RP-1737 AI auto-parsing of employee skill tags — in testing</span></li>
+      <li><b>【LMS】</b><span class="code">RP-1734</span> 打卡排班真实排班接口、<span class="code">RP-1446</span> 员工培训学习模块、<span class="code">RP-1316</span> WFM 工资单存储服务 — 测试中
+        <span class="en">[LMS] RP-1734 real scheduling API; RP-1446 employee training module; RP-1316 WFM payroll storage — in testing</span></li>
+      <li><b>【Recruit】</b><span class="code">RP-1769</span> 候选人无法使用非美国电话号码进行电话面试的投递 — 开发完成，待测试
+        <span class="en">[Recruit] RP-1769 non-US phone number support for phone interview application — dev complete, pending test</span></li>
+      <li><b>【Recruit】</b><span class="code">RP-1699</span> Recruit 支持用户限额配置、<span class="code">RP-1753</span> 人才库支持按 profile name 搜索、<span class="code">RP-1744</span> 发送面试邀请后拒绝候选人释放冻结积分 — 待 PO 验收
+        <span class="en">[Recruit] RP-1699 user quota config; RP-1753 talent pool name search; RP-1744 release frozen credits on candidate rejection — pending PO acceptance</span></li>
+    </ul>
+
+    <div class="tag released">已上线 / 已完成 Released</div>
+    <ul>
+      <li><b>【IAM】</b><span class="code">RP-1768</span> IAM token 过期踢登后再次登录未回到原页面问题修复，已上线
+        <span class="en">[IAM] RP-1768 Fixed redirect to original page after re-login following token expiry — deployed</span></li>
+      <li><b>【IAM】</b><span class="code">RP-1770</span> 申请 IAM：LENOVO CMS 作为独立外部应用（测试 + 生产环境），已完成交付
+        <span class="en">[IAM] RP-1770 LENOVO CMS registered as standalone external app in IAM (Staging + Prod) — delivered</span></li>
+      <li><b>【LMS】</b><span class="code">RP-1750</span> Agency 端 AI 自动分配候选人功能、<span class="code">RP-1752</span> Agency 用户管理功能，已发布上线
+        <span class="en">[LMS] RP-1750 Agency AI candidate auto-assignment; RP-1752 Agency user management — deployed</span></li>
+      <li><b>【LMS】</b>更新员工信息接口，已上线
+        <span class="en">[LMS] Employee info update API deployed</span></li>
+    </ul>
+
+    <div class="tag plan">下周计划 Next Week</div>
+    <ul>
+      <li>协同 DBA 完成 IAM 共享租户积分池（<span class="code">RP-1659</span>）生产迁移与发布
+        <span class="en">Coordinate with DBA to complete IAM shared tenant credit pool (RP-1659) production migration and release</span></li>
+      <li>跟进 Recruit 非美国手机号电话面试（<span class="code">RP-1769</span>）测试验收，推进 <span class="code">RP-1699</span>、<span class="code">RP-1753</span>、<span class="code">RP-1744</span> PO 验收闭环
+        <span class="en">Follow up RP-1769 test acceptance; advance RP-1699/1753/1744 PO review closure</span></li>
+      <li>跟进 LMS 人员技能标签 AI 自动解析（<span class="code">RP-1737</span>）及排班/培训模块测试验收
+        <span class="en">Follow up LMS RP-1737 skill tag AI parsing and scheduling/training module test acceptance</span></li>
+      <li>关注已上线 Agency 智能分配与用户管理功能（<span class="code">RP-1750</span>、<span class="code">RP-1752</span>）线上运行情况
+        <span class="en">Monitor production stability of Agency AI assignment and user management (RP-1750/1752)</span></li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    Dec 07 – Dec 11, 2026 · IDC Weekly Report · Reporter: Coco Wang · PM Team · Internal Only
+  </div>
+
+</div>
+</body>
+</html>
